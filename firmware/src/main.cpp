@@ -5,6 +5,7 @@
 
 #include "api_server.h"
 #include "app_config.h"
+#include "device_identity.h"
 #include "pin_map.h"
 #include "posey_core.h"
 #include "provisioning.h"
@@ -56,7 +57,7 @@ void startNetwork() {
     WiFi.mode(WIFI_STA);
     WiFi.setSleep(false);
     WiFi.setAutoReconnect(true);
-    WiFi.setHostname("posey-tube");
+    WiFi.setHostname(posey::identity::kHostname);
     WiFi.begin(provisioning.config().ssid.c_str(),
                provisioning.config().wifi_password.c_str());
     configTime(0, 0, "pool.ntp.org", "time.nist.gov");
@@ -69,10 +70,12 @@ void maintainNetwork(uint32_t now) {
     if (!network_started) return;
     if (WiFi.status() == WL_CONNECTED) {
         if (!mdns_started) {
-            mdns_started = MDNS.begin("posey-tube");
+            mdns_started = MDNS.begin(posey::identity::kHostname);
             if (mdns_started) {
                 MDNS.addService("http", "tcp", 8090);
-                Serial.println("mDNS: posey-tube.local; HTTP 8090");
+                Serial.print("mDNS: ");
+                Serial.print(posey::identity::kMdnsHost);
+                Serial.println("; HTTP 8090");
             }
         }
         return;

@@ -75,7 +75,7 @@ def test_known_async_logs_do_not_break_provisioning(capsys):
     port = FakePort([
         "HTTP 8090 enabled; waiting for Wi-Fi (secrets are not logged)",
         "READY",
-        "mDNS: posey-tube.local; HTTP 8090",
+        "mDNS: angel-island.local; HTTP 8090",
         "OK", "OK", "OK", "OK",
         "posey-tube XIAO ESP32-C6 ready",
         "COMMITTED",
