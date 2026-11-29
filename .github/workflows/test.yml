@@ -1,0 +1,52 @@
+name: test
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: python -m pip install platformio==6.2.0 pytest
+      - run: python -m pytest -q tests/test_provision.py
+      - run: python -m platformio test -e native --project-dir firmware
+      - run: python -m platformio run -e xiao_esp32c6 --project-dir firmware
+      - uses: actions/upload-artifact@v4
+        with:
+          name: angel-island-firmware
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            firmware/.pio/build/xiao_esp32c6/firmware.factory.bin
+            firmware/.pio/build/xiao_esp32c6/firmware.bin
+            firmware/.pio/build/xiao_esp32c6/bootloader.bin
+            firmware/.pio/build/xiao_esp32c6/partitions.bin
+
+  bayboard-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: angel-island
+      - uses: actions/checkout@v4
+        with:
+          repository: nguyenchrisv/bay-board
+          ref: f31727ff67774588329f48521483872b6aad00bd
+          path: bay-board
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test test/gpio.test.js
+        working-directory: bay-board
+      - run: node --test angel-island/tests/bayboard_firmware_contract.mjs
+        env:
+          BAY_BOARD_REPO: ${{ github.workspace }}/bay-board
