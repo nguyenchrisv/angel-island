@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "AngelIsland")(type "KiCad")(uri "${KIPRJMOD}/AngelIsland.kicad_sym")(options "")(descr "Angel Island custom symbols"))
+)

@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "filename": "angel_island_v2.kicad_pro",
+    "version": 3
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "e5f3b3a4-0000-4000-8000-000000000001",
+      "Root"
+    ]
+  ],
+  "text_variables": {}
+}
