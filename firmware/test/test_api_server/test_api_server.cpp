@@ -41,10 +41,33 @@ void test_authorized_get_toggles_returns_one_json_response() {
     TEST_ASSERT_NOT_NULL(strstr(server.response_body.c_str(), "\"version\":0"));
 }
 
+void test_wrong_token_get_toggles_sends_one_401_without_toggle_body() {
+    posey::Core core;
+    Storage storage;
+    ProvisionConfig config;
+    config.api_token = kTestToken;
+    ApiServer api;
+    api.begin(core, storage, config);
+
+    WebServer &server = *WebServer::last_instance;
+    const auto route = server.handlers.find({HTTP_GET, "/toggles"});
+    TEST_ASSERT_TRUE(route != server.handlers.end());
+
+    server.headers["Authorization"] = "Bearer definitely-wrong-token";
+    route->second();
+
+    TEST_ASSERT_EQUAL_INT(1, server.send_count);
+    TEST_ASSERT_EQUAL_INT(401, server.status_code);
+    TEST_ASSERT_EQUAL_STRING("{\"error\":\"invalid token\"}",
+                             server.response_body.c_str());
+    TEST_ASSERT_NULL(strstr(server.response_body.c_str(), "\"toggles\""));
+}
+
 }  // namespace
 
 int main(int, char **) {
     UNITY_BEGIN();
     RUN_TEST(test_authorized_get_toggles_returns_one_json_response);
+    RUN_TEST(test_wrong_token_get_toggles_sends_one_401_without_toggle_body);
     return UNITY_END();
 }
