@@ -25,7 +25,7 @@ void ApiServer::begin(posey::Core &core, Storage &storage,
     });
     server_.on(UriBraces("/pins/{}"), HTTP_POST, [this]() { writePin(); });
     server_.on("/toggles", HTTP_GET, [this]() {
-        if (!requireAuth()) listToggles();
+        if (requireAuth()) listToggles();
     });
     server_.on(UriBraces("/toggles/{}"), HTTP_GET, [this]() {
         if (!requireAuth()) return;

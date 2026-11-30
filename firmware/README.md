@@ -94,7 +94,7 @@ only `OK`, `ERR ...`, or `COMMITTED`. Logs never contain credentials.
 
 ## API
 
-The server listens on port **8090** and advertises `posey-tube.local` by mDNS.
+The server listens on port **8090** and advertises `angel-island.local` by mDNS.
 `GET /health` is open; all `/pins`, `/toggles`, and `/all-off` requests require
 `Authorization: Bearer <POSEY_TUBE_TOKEN>`, matching the Pi service.
 
@@ -125,7 +125,7 @@ use the same address. Christopher/Richard must add the XIAO's MAC address to
 the CCTW-IoT allowlist and update the existing DHCP reservation for
 **10.0.0.25** to that MAC. The MAC can be read during the USB flash workflow
 with `esptool -p /dev/ttyACM0 read-mac`; it is not a secret. Keep mDNS
-`posey-tube.local` as the service name while the reservation is changed.
+`angel-island.local` as the service name while the reservation is changed.
 
 ### LED mode
 
@@ -137,13 +137,13 @@ mode endpoint. All four LEDs are driven low before NVS/Wi-Fi initialization.
 ## OTA
 
 After the first USB flash and provisioning, browse to
-`http://posey-tube.local:8090/update`, or POST the application binary:
+`http://angel-island.local:8090/update`, or POST the application binary:
 
 ```sh
 curl --fail-with-body --user admin \
-  -H 'Origin: http://posey-tube.local:8090' \
+  -H 'Origin: http://angel-island.local:8090' \
   -F 'firmware=@firmware/.pio/build/xiao_esp32c6/firmware.bin;type=application/octet-stream' \
-  http://posey-tube.local:8090/update
+  http://angel-island.local:8090/update
 ```
 
 `curl --user admin` prompts for the OTA password without putting it in shell

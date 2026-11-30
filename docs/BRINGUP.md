@@ -13,8 +13,10 @@ First flash and power-on are Christopher's operations.**
    upload command in `firmware/README.md`.
 5. Run `scripts/provision.py --port /dev/ttyACM0`; enter credentials only at
    its hidden prompts. Confirm `COMMITTED` and the automatic restart.
-6. Confirm `/health` on port 8090 and mDNS `posey-tube.local` without a token.
+6. Confirm `/health` on port 8090 and mDNS `angel-island.local` without a token.
 7. Confirm every `/pins` and `/toggles` request rejects a missing/wrong token.
+   With a valid token, confirm `GET /toggles` returns one JSON response listing
+   key1–key4 and the global `version` (not an empty reply).
 8. Press and hold keys 1–4. Each press flips only its own `keyN` toggle once;
    release does not flip. In the default press mode, check that only the
    corresponding D8/D9/D10/D4 LED lights while held. Repeat rapidly to check

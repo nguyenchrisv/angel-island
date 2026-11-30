@@ -16,7 +16,7 @@ pin-enable routes, and response fields.
 | Input enable | `/pins/<name>` | Same |
 | Health | `{"ok":true,"version":...}` | Same plus firmware/IP/persistence diagnostics |
 | Persistence | versioned JSON | CRC/versioned NVS snapshot |
-| Host discovery | `posey-tube.local` | Same mDNS name |
+| Host discovery | `posey-tube.local` | `angel-island.local` |
 | OTA | host deployment | HTTP update on `/update`, separate password |
 | Direct loads | Pi GPIO outputs | Not fitted; indicator pins reject direct on/pulse |
 
