@@ -1,4 +1,4 @@
-# Angel Island v2 — Feather ESP32-S3 pin map (draft)
+# Angel Island v2 — Feather ESP32-S3 pin map (rev A1)
 
 Circuit scope only. The case, key spacing and mechanical layout are Christopher's work.
 

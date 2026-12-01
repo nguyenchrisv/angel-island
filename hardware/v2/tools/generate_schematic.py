@@ -396,12 +396,12 @@ def build() -> str:
     r1 = Inst('AngelIsland:R', 'R1', '330R LED data', 360, 145)
     r2 = Inst('AngelIsland:R', 'R2', '100K Q1 gate pulldown', 470, 360)
     r4 = Inst('AngelIsland:R', 'R4', '10K boost-enable pullup', 470, 215)
-    r10 = Inst('AngelIsland:R', 'R10', '1K GPIO37 isolation', 520, 215)
-    r5 = Inst('AngelIsland:R', 'R5', '33R LCD SCK', 385, 110)
-    r6 = Inst('AngelIsland:R', 'R6', '33R LCD MOSI', 385, 125)
-    r7 = Inst('AngelIsland:R', 'R7', '10K LCD BL pullup', 385, 140)
-    r8 = Inst('AngelIsland:R', 'R8', '10K LCD RST pullup', 385, 155)
-    r9 = Inst('AngelIsland:R', 'R9', '10K LCD CS pullup', 405, 170)
+    r10 = Inst('AngelIsland:R', 'R10', '1K GPIO37 isolation', 550, 215)
+    r5 = Inst('AngelIsland:R', 'R5', '33R LCD SCK', 330, 110)
+    r6 = Inst('AngelIsland:R', 'R6', '33R LCD MOSI', 385, 110)
+    r7 = Inst('AngelIsland:R', 'R7', '10K LCD BL pullup', 440, 110)
+    r8 = Inst('AngelIsland:R', 'R8', '10K LCD RST pullup', 495, 110)
+    r9 = Inst('AngelIsland:R', 'R9', '10K LCD CS pullup', 550, 110)
     c1 = Inst('AngelIsland:C', 'C1', '100nF LCD bulk', 270, 75)
     c2 = Inst('AngelIsland:C', 'C2', '100nF LCD bypass', 300, 75)
     c3 = Inst('AngelIsland:C', 'C3', '100nF LED VDD', 330, 75)
@@ -521,9 +521,9 @@ def build() -> str:
 
     # Power flags
     items += connect(flg_gnd, '1', 'GND', direction='right', length=12.7)
-    flg_bat = Inst('AngelIsland:PWR_FLAG', 'FLG2', 'PWR_FLAG', 95, 75)
-    flg_5v = Inst('AngelIsland:PWR_FLAG', 'FLG3', 'PWR_FLAG', 95, 100)
-    flg_boost = Inst('AngelIsland:PWR_FLAG', 'FLG4', 'PWR_FLAG', 95, 125)
+    flg_bat = Inst('AngelIsland:PWR_FLAG', 'FLG2', 'PWR_FLAG', 30, 245)
+    flg_5v = Inst('AngelIsland:PWR_FLAG', 'FLG3', 'PWR_FLAG', 30, 270)
+    flg_boost = Inst('AngelIsland:PWR_FLAG', 'FLG4', 'PWR_FLAG', 30, 295)
     items += connect(flg_bat, '1', 'BAT', direction='right', length=12.7)
     items += connect(flg_5v, '1', '+5V_FUSED', direction='right', length=12.7)
     items += connect(flg_boost, '1', 'BOOST_VIN', direction='right', length=12.7)
@@ -558,7 +558,7 @@ def build() -> str:
         inst.pin_names = pin_name_map[inst.lib_id]
 
     text_blocks = []
-    y = 35
+    y = 340
     for text in INSTRUCTIONS:
         text_blocks.append(
             f'(text "{text}" (exclude_from_sim no) (at 25 {y} 0) '
@@ -578,8 +578,8 @@ def build() -> str:
         '  (paper "A2")\n'
         '  (title_block\n'
         '    (title "Angel Island v2 Macropad — Feather ESP32-S3 circuit")\n'
-        '    (date "2026-11-30")\n'
-        '    (rev "A")\n'
+        '    (date "2026-12-01")\n'
+        '    (rev "A1")\n'
         '    (company "Onyx")\n'
         '  )\n'
         f'  (lib_symbols\n{lib_symbols}\n  )\n'
