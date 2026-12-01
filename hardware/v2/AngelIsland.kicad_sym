@@ -69,19 +69,19 @@
       (at 53.339999999999996 86.36 180)
       (length 7.62)
       (name "MX1_SW" (effects (font (size 1.016 1.016)) hide))
-      (number "D0" (effects (font (size 1.016 1.016))))
+      (number "A5" (effects (font (size 1.016 1.016))))
     )
     (pin bidirectional line
       (at 53.339999999999996 76.2 180)
       (length 7.62)
       (name "MX2_SW" (effects (font (size 1.016 1.016)) hide))
-      (number "D1" (effects (font (size 1.016 1.016))))
+      (number "MO" (effects (font (size 1.016 1.016))))
     )
     (pin bidirectional line
       (at 53.339999999999996 66.03999999999999 180)
       (length 7.62)
       (name "MX3_SW" (effects (font (size 1.016 1.016)) hide))
-      (number "D2" (effects (font (size 1.016 1.016))))
+      (number "SCK" (effects (font (size 1.016 1.016))))
     )
     (pin bidirectional line
       (at 53.339999999999996 55.879999999999995 180)
@@ -498,7 +498,7 @@
 )
 (symbol "AngelIsland:PWR_FLAG"
   (pin_names (offset 0.254))
-  (exclude_from_sim no) (in_bom yes) (on_board yes)
+  (exclude_from_sim no) (in_bom no) (on_board yes)
 (property "Reference" "FLG" (at 7.0 9.0 0) (effects (font (size 1.27 1.27))))
 (property "Value" "PWR_FLAG" (at 7.0 12.0 0) (effects (font (size 1.27 1.27)) hide))
 (property "Footprint" "" (at 7.0 15.0 0) (effects (font (size 1.27 1.27)) hide))

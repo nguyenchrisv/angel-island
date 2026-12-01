@@ -28,10 +28,11 @@ def sym_def(name: str, ref: str, desc: str, body: str, pins: list[dict], *,
     Each pin dict: num,name,etype,x,y,rot.  Connection point is (x,y).
     """
     lib_name = f'AngelIsland:{name}'
+    in_bom = 'no' if name == 'PWR_FLAG' else 'yes'
     items = [
         f'(symbol "{lib_name}"',
         '  (pin_names (offset 0.254))',
-        '  (exclude_from_sim no) (in_bom yes) (on_board yes)',
+        f'  (exclude_from_sim no) (in_bom {in_bom}) (on_board yes)',
         prop('Reference', ref, width / 2, height / 2 + 2),
         prop('Value', name, width / 2, height / 2 + 5, hide=True),
         prop('Footprint', '', width / 2, height / 2 + 8, hide=True),
@@ -91,9 +92,9 @@ feather_left = [
     ('8', 'GPIO7_NC', 'no_connect'),
 ]
 feather_right = [
-    ('D0', 'MX1_SW', 'bidirectional'),
-    ('D1', 'MX2_SW', 'bidirectional'),
-    ('D2', 'MX3_SW', 'bidirectional'),
+    ('A5', 'MX1_SW', 'bidirectional'),
+    ('MO', 'MX2_SW', 'bidirectional'),
+    ('SCK', 'MX3_SW', 'bidirectional'),
     ('D5', 'MX4_SW', 'bidirectional'),
     ('D6', 'MX5_SW', 'bidirectional'),
     ('D9', 'MX6_SW', 'bidirectional'),
@@ -348,11 +349,12 @@ def instance(inst: Inst, page: int = 1) -> str:
         prop('Datasheet', '', inst.x, inst.y - 22, hide=True),
         prop('Description', '', inst.x, inst.y - 26, hide=True),
     ]
-    pins = ''.join(f'(pin "{p}" (uuid "{uuid.uuid5(uuid.NAMESPACE_DNS, f"pinuuid:{inst.ref}:{p}")}")) '
-                   for p in inst.pin_names)
+    pins = ' '.join(f'(pin "{p}" (uuid "{uuid.uuid5(uuid.NAMESPACE_DNS, f"pinuuid:{inst.ref}:{p}")}"))'
+                    for p in inst.pin_names)
+    in_bom = 'no' if inst.lib_id == 'AngelIsland:PWR_FLAG' else 'yes'
     return (
         f'(symbol (lib_id "{inst.lib_id}") (at {inst.x} {inst.y} 0) (unit 1)\n'
-        '  (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)\n'
+        f'  (exclude_from_sim no) (in_bom {in_bom}) (on_board yes) (dnp no)\n'
         f'  (uuid "{inst.sym_uuid}")\n' + '\n'.join(fields) + '\n' + pins + '\n'
         f'  (instances (project "angel-island-v2" (path "/{ROOT_UUID}" '
         f'(reference "{inst.ref}") (unit 1))))\n'
@@ -370,7 +372,10 @@ INSTRUCTIONS = [
     'Native Feather I2C is SDA GPIO3 / SCL GPIO4 for the onboard battery gauge.',
     'Do not put the LCD rail or boost output directly on the Feather USB pin.',
     'LED power is diode-ORed: USB 5V through D8 and MiniBoost through D7.',
-    'Q1 disables the boost when USB is present so the sources cannot fight.',
+    'Q1 gate is driven directly by USB_5V; R2 holds it low when USB is absent.',
+    'All switch inputs need firmware internal pull-ups (~45 k); switches short to GND.',
+    'R10 (1 k) isolates GPIO37 from BOOST_EN; open-drain firmware is mandatory.',
+    'F1 is 1.1 A hold; firmware caps LED output at 400 mA and stops at 500 mA.',
     'HAZARD: lithium cell, charging, and high LED current; bring-up by Christopher only.',
 ]
 
@@ -382,16 +387,16 @@ def build() -> str:
     u2 = Inst('AngelIsland:74AHCT1G125', 'U2', '74AHCT1G125DBVR', 425, 205)
     u3 = Inst('AngelIsland:MiniBoost_5V2', 'U3', 'Adafruit 4654 MiniBoost 5.2V', 425, 255)
     bt1 = Inst('AngelIsland:Battery_Cell', 'BT1', 'LiPo 1200 mAh protected', 340, 275)
-    q1 = Inst('AngelIsland:NMOS_GDS', 'Q1', '2N7002-HF', 470, 190)
-    flg_gnd = Inst('AngelIsland:PWR_FLAG', 'FLG1', 'PWR_FLAG', 95, 50)
-    d7 = Inst('AngelIsland:D_Schottky', 'D7', 'PMEG2010ER,115', 500, 275)
-    d8 = Inst('AngelIsland:D_Schottky', 'D8', 'PMEG2010ER,115', 500, 305)
-    f1 = Inst('AngelIsland:PTC_Resettable', 'F1', '1206L075THYR 0.75A', 445, 300)
+    q1 = Inst('AngelIsland:NMOS_GDS', 'Q1', '2N7002-7-F', 470, 190)
+    flg_gnd = Inst('AngelIsland:PWR_FLAG', 'FLG1', 'PWR_FLAG', 30, 220)
+    d7 = Inst('AngelIsland:D_Schottky', 'D7', 'SD1206S020S1R0', 500, 275)
+    d8 = Inst('AngelIsland:D_Schottky', 'D8', 'SD1206S020S1R0', 500, 305)
+    f1 = Inst('AngelIsland:PTC_Resettable', 'F1', 'MF-NSMF110-2 1.1A', 445, 300)
     f2 = Inst('AngelIsland:PTC_Resettable', 'F2', '1206L075THYR 0.75A', 445, 325)
     r1 = Inst('AngelIsland:R', 'R1', '330R LED data', 360, 145)
     r2 = Inst('AngelIsland:R', 'R2', '100K Q1 gate pulldown', 470, 360)
-    r3 = Inst('AngelIsland:R', 'R3', '100K USB gate series', 445, 360)
     r4 = Inst('AngelIsland:R', 'R4', '10K boost-enable pullup', 470, 215)
+    r10 = Inst('AngelIsland:R', 'R10', '1K GPIO37 isolation', 520, 215)
     r5 = Inst('AngelIsland:R', 'R5', '33R LCD SCK', 385, 110)
     r6 = Inst('AngelIsland:R', 'R6', '33R LCD MOSI', 385, 125)
     r7 = Inst('AngelIsland:R', 'R7', '10K LCD BL pullup', 385, 140)
@@ -405,7 +410,7 @@ def build() -> str:
     c6 = Inst('AngelIsland:C', 'C6', '100nF LED VDD', 420, 75)
     c7 = Inst('AngelIsland:C_Polarized', 'C7', '470uF 10V LED bulk', 450, 75)
     c8 = Inst('AngelIsland:C', 'C8', '100nF buffer bypass', 480, 75)
-    sws = [Inst('AngelIsland:MX_Switch', f'SW{i+1}', 'Cherry MX2A-L1NW', 30, 60 + 20 * i) for i in range(6)]
+    sws = [Inst('AngelIsland:MX_Switch', f'SW{i+2}', 'Cherry MX2A-L1NW', 30, 60 + 20 * i) for i in range(6)]
     leds = [Inst('AngelIsland:SK6812MINI_E', f'D{i}', 'SK6812MINI-E', 270, 250 + 15 * (i - 1)) for i in range(1, 7)]
 
     items: list[str] = []
@@ -425,7 +430,7 @@ def build() -> str:
         ('LCD_CS_F', 'LCD_CS'), ('LCD_DC_F', 'LCD_DC'),
         ('LCD_RST_F', 'LCD_RST'), ('LCD_BL_F', 'LCD_BL'),
         ('LCD_KEY_F', 'LCD_KEY'), ('LED_DATA', 'LED_DATA'),
-        ('BOOST_OFF', 'BOOST_EN'), ('ENC_A_SW', 'ENC_A_SW'),
+        ('BOOST_OFF', 'BOOST_OFF_GPIO'), ('ENC_A_SW', 'ENC_A_SW'),
         ('ENC_B_SW', 'ENC_B_SW'), ('ENC_SW_SW', 'ENC_SW_SW'),
     ]:
         items += connect(u1, pin, net, direction='right')
@@ -483,13 +488,13 @@ def build() -> str:
     items += connect(f2, 'IN', 'LED_5V_COMMON', direction='left')
     items += connect(f2, 'OUT', '+5V_FUSED', direction='right')
 
-    # Q1 gate drive, represented as USB-driven enable network
-    items += connect(r3, '1', 'USB_5V', direction='left')
-    items += connect(r3, '2', 'USB_GATE', direction='right')
-    items += connect(r2, '1', 'USB_GATE', direction='left')
+    # USB directly drives Q1's gate; R10 limits GPIO37/Q1 contention current.
+    items += connect(r2, '1', 'USB_5V', direction='left')
     items += connect(r2, '2', 'GND', direction='right')
     items += connect(r4, '1', '+3V3', direction='left')
     items += connect(r4, '2', 'BOOST_EN', direction='right')
+    items += connect(r10, '1', 'BOOST_OFF_GPIO', direction='left')
+    items += connect(r10, '2', 'BOOST_EN', direction='right')
 
     # Pull-ups / series resistors on LCD control lines
     items += connect(r5, '1', 'LCD_SCK_F', direction='left')
@@ -510,7 +515,7 @@ def build() -> str:
         items += connect(c, '2', 'GND', direction='right')
 
     # Q1 USB-present boost disable
-    items += connect(q1, 'G', 'USB_GATE', direction='left')
+    items += connect(q1, 'G', 'USB_5V', direction='left')
     items += connect(q1, 'D', 'BOOST_EN', direction='right')
     items += connect(q1, 'S', 'GND', direction='right')
 
@@ -523,7 +528,7 @@ def build() -> str:
     items += connect(flg_5v, '1', '+5V_FUSED', direction='right', length=12.7)
     items += connect(flg_boost, '1', 'BOOST_VIN', direction='right', length=12.7)
 
-    for inst in [u1, j1, sw_enc, u2, u3, bt1, q1, d7, d8, f1, f2, r1, r2, r3, r4,
+    for inst in [u1, j1, sw_enc, u2, u3, bt1, q1, d7, d8, f1, f2, r1, r2, r4, r10,
                  r5, r6, r7, r8, r9, c1, c2, c3, c4, c5, c6, c7, c8, flg_bat, flg_5v,
                  *sws, *leds]:
         inst.pin_names = [p['name'] for p in []]  # pins auto-populated below
@@ -546,7 +551,7 @@ def build() -> str:
         'AngelIsland:74AHCT1G125': ['1', '2', '3', '4', '5'],
         'AngelIsland:MiniBoost_5V2': ['1', '2', '3', '4'],
     }
-    all_insts = [u1, j1, sw_enc, u2, u3, bt1, q1, d7, d8, f1, f2, r1, r2, r3, r4, flg_gnd,
+    all_insts = [u1, j1, sw_enc, u2, u3, bt1, q1, d7, d8, f1, f2, r1, r2, r4, r10, flg_gnd,
                  r5, r6, r7, r8, r9, c1, c2, c3, c4, c5, c6, c7, c8, flg_bat, flg_5v,
                  flg_boost, *sws, *leds]
     for inst in all_insts:
