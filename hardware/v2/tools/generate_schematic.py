@@ -191,12 +191,13 @@ LIB_SYMBOLS.append(sym_def(
         {'num': '1', 'name': 'PWR', 'etype': 'power_out', 'x': 0, 'y': -7.62, 'rot': 0},
     ], width=14, height=14))
 
-# Q1 boost-disable NMOS
+# Q1 boost-disable NMOS. Match the physical 2N7002 SOT-23 pinout:
+# pad 1 = gate, pad 2 = source, pad 3 = drain. Do not swap D/S here.
 LIB_SYMBOLS.append(sym_def(
-    'NMOS_GDS', 'Q', 'N-channel MOSFET', '', [
+    'NMOS_GDS', 'Q', 'N-channel MOSFET; 2N7002 SOT-23 G1/S2/D3', '', [
         {'num': '1', 'name': 'G', 'etype': 'passive', 'x': -7.62, 'y': 5.08, 'rot': 0},
-        {'num': '2', 'name': 'D', 'etype': 'passive', 'x': 7.62, 'y': 5.08, 'rot': 180},
-        {'num': '3', 'name': 'S', 'etype': 'passive', 'x': 7.62, 'y': -5.08, 'rot': 180},
+        {'num': '2', 'name': 'S', 'etype': 'passive', 'x': 7.62, 'y': -5.08, 'rot': 180},
+        {'num': '3', 'name': 'D', 'etype': 'passive', 'x': 7.62, 'y': 5.08, 'rot': 180},
     ], width=17.78, height=16))
 
 # SK6812MINI-E
@@ -375,7 +376,8 @@ INSTRUCTIONS = [
     'Q1 gate is driven directly by USB_5V; R2 holds it low when USB is absent.',
     'All switch inputs need firmware internal pull-ups (~45 k); switches short to GND.',
     'R10 (1 k) isolates GPIO37 from BOOST_EN; open-drain firmware is mandatory.',
-    'F1 is 1.1 A hold; firmware caps LED output at 400 mA and stops at 500 mA.',
+    'F1 is 1.1 A hold; firmware caps LEDs at 400 mA battery-only / 150 mA on USB; stop at 500 mA.',
+    'Q1 SOT-23 pads: 1=G (USB_5V), 2=S (GND), 3=D (BOOST_EN).',
     'HAZARD: lithium cell, charging, and high LED current; bring-up by Christopher only.',
 ]
 
@@ -579,7 +581,7 @@ def build() -> str:
         '  (title_block\n'
         '    (title "Angel Island v2 Macropad — Feather ESP32-S3 circuit")\n'
         '    (date "2026-12-01")\n'
-        '    (rev "A1")\n'
+        '    (rev "A2")\n'
         '    (company "Onyx")\n'
         '  )\n'
         f'  (lib_symbols\n{lib_symbols}\n  )\n'

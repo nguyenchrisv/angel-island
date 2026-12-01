@@ -7,7 +7,7 @@
   (title_block
     (title "Angel Island v2 Macropad — Feather ESP32-S3 circuit")
     (date "2026-12-01")
-    (rev "A1")
+    (rev "A2")
     (company "Onyx")
   )
   (lib_symbols
@@ -535,7 +535,7 @@
 (property "Value" "NMOS_GDS" (at 8.89 13.0 0) (effects (font (size 1.27 1.27)) hide))
 (property "Footprint" "" (at 8.89 16.0 0) (effects (font (size 1.27 1.27)) hide))
 (property "Datasheet" "" (at 8.89 19.0 0) (effects (font (size 1.27 1.27)) hide))
-(property "Description" "N-channel MOSFET" (at 8.89 22.0 0) (effects (font (size 1.27 1.27)) hide))
+(property "Description" "N-channel MOSFET; 2N7002 SOT-23 G1/S2/D3" (at 8.89 22.0 0) (effects (font (size 1.27 1.27)) hide))
   (symbol "NMOS_GDS_0_1"
     (rectangle (start -8.89 8.0) (end 8.89 -8.0)
       (stroke (width 0.254) (type default))
@@ -550,15 +550,15 @@
       (number "1" (effects (font (size 1.016 1.016))))
     )
     (pin passive line
-      (at 7.62 5.08 180)
-      (length 7.62)
-      (name "D" (effects (font (size 1.016 1.016)) hide))
-      (number "2" (effects (font (size 1.016 1.016))))
-    )
-    (pin passive line
       (at 7.62 -5.08 180)
       (length 7.62)
       (name "S" (effects (font (size 1.016 1.016)) hide))
+      (number "2" (effects (font (size 1.016 1.016))))
+    )
+    (pin passive line
+      (at 7.62 5.08 180)
+      (length 7.62)
+      (name "D" (effects (font (size 1.016 1.016)) hide))
       (number "3" (effects (font (size 1.016 1.016))))
     )
   )
@@ -701,8 +701,9 @@
 (text "Q1 gate is driven directly by USB_5V; R2 holds it low when USB is absent." (exclude_from_sim no) (at 25 375 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a09be559-0e26-5027-b341-539da60c4aae"))
 (text "All switch inputs need firmware internal pull-ups (~45 k); switches short to GND." (exclude_from_sim no) (at 25 382 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "1297e82c-0c6a-5102-b49d-1d3fc24abdc6"))
 (text "R10 (1 k) isolates GPIO37 from BOOST_EN; open-drain firmware is mandatory." (exclude_from_sim no) (at 25 389 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "1c0a1e45-4a1d-5896-8472-804699f58bea"))
-(text "F1 is 1.1 A hold; firmware caps LED output at 400 mA and stops at 500 mA." (exclude_from_sim no) (at 25 396 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "bbfe2bab-4754-5516-8df1-cc9e01d0672a"))
-(text "HAZARD: lithium cell, charging, and high LED current; bring-up by Christopher only." (exclude_from_sim no) (at 25 403 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "439c2cf9-b8f7-5b42-9ed4-f25b012f3707"))
+(text "F1 is 1.1 A hold; firmware caps LEDs at 400 mA battery-only / 150 mA on USB; stop at 500 mA." (exclude_from_sim no) (at 25 396 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "bbfe2bab-4754-5516-8df1-cc9e01d0672a"))
+(text "Q1 SOT-23 pads: 1=G (USB_5V), 2=S (GND), 3=D (BOOST_EN)." (exclude_from_sim no) (at 25 403 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "439c2cf9-b8f7-5b42-9ed4-f25b012f3707"))
+(text "HAZARD: lithium cell, charging, and high LED current; bring-up by Christopher only." (exclude_from_sim no) (at 25 410 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "9a35af5a-f929-5a6b-978d-dcc879a71c0f"))
 (wire (pts (xy 66.03999999999999 114.30000000000001) (xy 60.959999999999994 114.30000000000001)) (stroke (width 0) (type default)) (uuid "8f4169b6-73fd-5256-bcf4-a27a936a4260"))
 (label "+3V3" (at 60.959999999999994 114.30000000000001 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "de9ed850-3434-5bc6-b5a2-311ffcf18ecd"))
 (wire (pts (xy 66.03999999999999 124.46000000000001) (xy 60.959999999999994 124.46000000000001)) (stroke (width 0) (type default)) (uuid "4b6b3b52-1784-5c51-84fc-db5c05e01683"))

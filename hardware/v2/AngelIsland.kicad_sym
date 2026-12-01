@@ -526,7 +526,7 @@
 (property "Value" "NMOS_GDS" (at 8.89 13.0 0) (effects (font (size 1.27 1.27)) hide))
 (property "Footprint" "" (at 8.89 16.0 0) (effects (font (size 1.27 1.27)) hide))
 (property "Datasheet" "" (at 8.89 19.0 0) (effects (font (size 1.27 1.27)) hide))
-(property "Description" "N-channel MOSFET" (at 8.89 22.0 0) (effects (font (size 1.27 1.27)) hide))
+(property "Description" "N-channel MOSFET; 2N7002 SOT-23 G1/S2/D3" (at 8.89 22.0 0) (effects (font (size 1.27 1.27)) hide))
   (symbol "NMOS_GDS_0_1"
     (rectangle (start -8.89 8.0) (end 8.89 -8.0)
       (stroke (width 0.254) (type default))
@@ -541,15 +541,15 @@
       (number "1" (effects (font (size 1.016 1.016))))
     )
     (pin passive line
-      (at 7.62 5.08 180)
-      (length 7.62)
-      (name "D" (effects (font (size 1.016 1.016)) hide))
-      (number "2" (effects (font (size 1.016 1.016))))
-    )
-    (pin passive line
       (at 7.62 -5.08 180)
       (length 7.62)
       (name "S" (effects (font (size 1.016 1.016)) hide))
+      (number "2" (effects (font (size 1.016 1.016))))
+    )
+    (pin passive line
+      (at 7.62 5.08 180)
+      (length 7.62)
+      (name "D" (effects (font (size 1.016 1.016)) hide))
       (number "3" (effects (font (size 1.016 1.016))))
     )
   )
